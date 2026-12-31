@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "clause_compass",
+  "front_man": "clause_compass_guide",
+  "available": false,
+  "reason": "This is a static GitHub Pages bundle; a public MCP facade requires an application host."
+}

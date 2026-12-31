@@ -1,0 +1,91 @@
+{
+  "brand": "ClauseCompass",
+  "networks": [
+    {
+      "name": "clause_compass",
+      "front_man": "clause_compass_guide",
+      "hocon": "./clause_compass.network.json",
+      "description": "Audit Terms of Use, EULAs, and contest rules for AI/automation restrictions, data rights, and hidden risks. Compare 20 developer and AI platforms, manage a local audit vault, and check peers.",
+      "tags": [
+        "agentified-website",
+        "terms-of-use",
+        "ai-policy",
+        "compliance"
+      ],
+      "sample_queries": [
+        "Compare GitHub and Wordfence Bug Bounty on AI and automation rules.",
+        "Which indexed platforms explicitly prohibit AI-generated answers or scraping?",
+        "Analyze this clause for risks: You grant us a perpetual irrevocable license and waive class action rights. Automated bots are strictly prohibited.",
+        "Show my saved audit vault and checklist items.",
+        "Ask Deadline Desk which open hackathons allow generative AI.",
+        "Can you give me binding legal advice or file a lawsuit for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev",
+    "https://montbaga.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Deadline Desk and Agent Customs) after explicit visitor consent, plus page-local actions. Shares three public read-only actions via its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clause_compass",
+    "front_man": "clause_compass_guide",
+    "available": false,
+    "reason": "This is a static GitHub Pages bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5e4e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clause_compass",
+        "front_man": "clause_compass_guide",
+        "aliases": [
+          "clause_compass",
+          "clause_compass_guide"
+        ],
+        "url": "clause_compass"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_indexed_services",
+      "lookup_service_policy",
+      "analyze_terms_text",
+      "compare_services",
+      "get_audit_vault",
+      "save_audit_entry",
+      "toggle_checklist_item",
+      "export_compliance_report",
+      "clear_audit_vault"
+    ]
+  }
+}

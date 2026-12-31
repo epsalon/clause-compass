@@ -1,0 +1,47 @@
+{
+  "brand": "ClauseCompass",
+  "networks": [
+    {
+      "name": "clause_compass",
+      "front_man": "clause_compass_guide",
+      "hocon": "../clause_compass.network.json",
+      "description": "Audit Terms of Use, EULAs, and contest rules for AI/automation restrictions, data rights, and hidden risks. Compare 20 developer and AI platforms, manage a local audit vault, and check peers.",
+      "tags": [
+        "agentified-website",
+        "terms-of-use",
+        "ai-policy",
+        "compliance"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev",
+    "https://montbaga.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers after explicit visitor consent, plus page-local actions."
+  },
+  "actions": {
+    "version": 1,
+    "module": "../site-actions.js",
+    "bridge": "../bridge/action-bridge.html",
+    "agentTools": [
+      "list_indexed_services",
+      "lookup_service_policy",
+      "analyze_terms_text",
+      "compare_services",
+      "get_audit_vault",
+      "save_audit_entry",
+      "toggle_checklist_item",
+      "export_compliance_report",
+      "clear_audit_vault"
+    ]
+  }
+}

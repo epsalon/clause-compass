@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ClauseCompass: Open Agentic Web Terms-of-Use and AI-Policy Auditor. Analyze clauses in your browser with SHA-256 receipts, compare 20 developer and AI platforms, and connect to peer agent networks.">
+    <title>ClauseCompass · Open Agentic Terms &amp; AI-Policy Auditor</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-group">
+        <img src="./favicon.svg" alt="" width="34" height="34" class="brand-icon">
+        <div>
+          <a class="brand" href="./">Clause<span>Compass</span></a>
+          <p class="tagline">Open Agentic Terms &amp; AI-Policy Auditor</p>
+        </div>
+      </div>
+      <nav aria-label="Main navigation" class="top-nav">
+        <a href="#workspace">Workspace</a>
+        <a href="#assistant">Agent Assistant</a>
+        <a href="#interop">Peer Network</a>
+        <a href="https://github.com/epsalon/clause-compass" target="_blank" rel="noopener noreferrer">Source ↗</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MVP Profile 0.3 · Browser-Native · BYOK · Zero Server</p>
+        <h1>Read the fine print before your agent acts.</h1>
+        <p class="hero-lead">
+          Paste any Terms of Use, EULA, or contest rules to run an instant, deterministic 8-dimension audit — no API key required. Compare 20 major developer, AI, and bug-bounty platforms, keep a private SHA-256 audit vault in your browser, and delegate live cross-site checks to peer agent networks with your consent.
+        </p>
+        <p class="disclaimer-banner" role="note">
+          <strong>Not legal advice:</strong> ClauseCompass performs transparent pattern-based analysis and summarizes public policy pages with official links. Always verify live official terms before acting.
+        </p>
+      </div>
+      <div class="hero-stats" aria-label="Capabilities summary">
+        <div class="stat-card"><strong>8</strong><span>Risk Dimensions</span></div>
+        <div class="stat-card"><strong>20</strong><span>Indexed Platforms</span></div>
+        <div class="stat-card"><strong>3</strong><span>Internal Agents</span></div>
+        <div class="stat-card"><strong>2</strong><span>Verified Peers</span></div>
+      </div>
+    </section>
+
+    <main class="main-grid" id="workspace">
+      <section class="workspace-col" aria-label="Audit workspace">
+        <div class="tablist" role="tablist" aria-label="ClauseCompass views">
+          <button type="button" role="tab" id="tab-analyzer" aria-selected="true" aria-controls="panel-analyzer" class="tab-btn active">Clause Analyzer</button>
+          <button type="button" role="tab" id="tab-index" aria-selected="false" aria-controls="panel-index" class="tab-btn">Policy Index &amp; Compare</button>
+          <button type="button" role="tab" id="tab-vault" aria-selected="false" aria-controls="panel-vault" class="tab-btn">Audit Vault &amp; Peers</button>
+        </div>
+
+        <!-- TAB 1: CLAUSE ANALYZER -->
+        <section id="panel-analyzer" role="tabpanel" aria-labelledby="tab-analyzer" class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Instant Clause Analyzer</h2>
+              <p class="muted">Runs 100% locally in your browser with zero AI key required. Every audit generates a deterministic SHA-256 fingerprint.</p>
+            </div>
+            <div class="sample-pills" aria-label="Load sample terms">
+              <span class="sample-label">Try sample:</span>
+              <div id="sample-buttons" class="pill-row"></div>
+            </div>
+          </div>
+
+          <label for="terms-title" class="field-label">Label (optional, used when saving to vault)</label>
+          <input id="terms-title" type="text" maxlength="120" placeholder="e.g., Vendor API Terms v2.4" class="text-input">
+
+          <label for="terms-input" class="field-label">Terms of Use, EULA, or Contest Rules text</label>
+          <textarea id="terms-input" rows="8" maxlength="50000" placeholder="Paste policy text here to inspect AI/automation rules, IP licenses, arbitration, auto-renewal, unilateral changes, liability caps, and privacy clauses..." class="text-area"></textarea>
+
+          <div class="controls-row">
+            <label class="checkbox-label">
+              <input id="redact-toggle" type="checkbox" checked>
+              <span>Redact emails, phone numbers, card/SSN-like IDs &amp; @handles locally</span>
+            </label>
+            <div class="btn-group">
+              <button type="button" id="analyze-btn" class="btn btn-primary">Analyze text</button>
+              <button type="button" id="save-vault-btn" class="btn btn-secondary" disabled>Save to vault</button>
+              <button type="button" id="export-current-btn" class="btn btn-ghost" disabled>Export receipt</button>
+            </div>
+          </div>
+
+          <p id="analyzer-status" class="inline-status" role="status"></p>
+
+          <div id="analysis-output" class="analysis-output" hidden>
+            <div class="score-header">
+              <div class="grade-badge" id="result-grade" aria-label="Safety grade">-</div>
+              <div class="score-meta">
+                <div class="score-line">
+                  <strong id="result-score">0</strong><span class="score-max">/100</span>
+                  <span id="result-ai-verdict" class="verdict-chip">unspecified</span>
+                </div>
+                <p id="result-stats" class="muted small"></p>
+                <p class="fingerprint">SHA-256: <code id="result-sha256">-</code></p>
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <h3>8-Dimension Risk Breakdown</h3>
+              <div id="category-bars" class="category-bars"></div>
+            </div>
+
+            <div class="sub-block">
+              <h3>Compliance Action Checklist</h3>
+              <ul id="result-checklist" class="checklist"></ul>
+            </div>
+
+            <div class="sub-block">
+              <h3>Cited Clauses &amp; Findings (<span id="findings-count">0</span>)</h3>
+              <div id="findings-list" class="findings-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: POLICY INDEX & COMPARE -->
+        <section id="panel-index" role="tabpanel" aria-labelledby="tab-index" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Platform Policy Index (20 Services)</h2>
+              <p class="muted">Filter by AI/automation stance or compare two platforms side-by-side.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input id="index-search" type="search" placeholder="Search GitHub, Wordfence, Devpost, OpenAI..." class="text-input search-input" aria-label="Search indexed platforms">
+            <div id="policy-filters" class="pill-row" role="group" aria-label="Filter by AI policy"></div>
+          </div>
+
+          <div id="services-grid" class="services-grid"></div>
+
+          <div id="service-detail" class="service-detail" hidden></div>
+
+          <div class="comparator-card">
+            <h3>Side-by-Side Platform Comparator</h3>
+            <div class="compare-selects">
+              <div>
+                <label for="compare-a" class="field-label">Platform A</label>
+                <select id="compare-a" class="select-input"></select>
+              </div>
+              <div>
+                <label for="compare-b" class="field-label">Platform B</label>
+                <select id="compare-b" class="select-input"></select>
+              </div>
+              <button type="button" id="compare-btn" class="btn btn-primary compare-btn">Compare</button>
+            </div>
+            <div id="compare-output" class="compare-output" hidden></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: AUDIT VAULT & PEERS -->
+        <section id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Local Audit Vault</h2>
+              <p class="muted">Stored strictly in this browser's <code>localStorage</code>. Personal text and vault entries never leave your device or cross origins (<code>sly_data: deny-by-default</code>).</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" id="vault-export-btn" class="btn btn-secondary">Export vault (JSON)</button>
+              <button type="button" id="vault-export-md-btn" class="btn btn-ghost">Export (Markdown)</button>
+              <button type="button" id="vault-clear-btn" class="btn btn-danger">Clear vault</button>
+            </div>
+          </div>
+          <p id="vault-status" class="inline-status" role="status"></p>
+          <div id="vault-list" class="vault-list"></div>
+
+          <div id="interop" class="interop-card">
+            <h3>Open Agentic Web Interoperability</h3>
+            <p class="muted">This site publishes a declarative multi-agent network and exposes 3 read-only actions through its CORS-enabled action bridge.</p>
+            <div class="peer-copy-box">
+              <label for="self-network-url" class="field-label">Link to ClauseCompass from another agentic site:</label>
+              <div class="copy-row">
+                <input id="self-network-url" type="text" readonly value="https://epsalon.github.io/clause-compass/clause_compass" class="text-input mono">
+                <button type="button" id="copy-url-btn" class="btn btn-secondary">Copy URL</button>
+              </div>
+            </div>
+            <div class="peer-grid">
+              <div class="peer-item">
+                <strong>Deadline Desk</strong>
+                <span class="peer-badge">Connected Peer</span>
+                <p class="small muted">Filters open hackathons &amp; prize contests by AI policy, prize, and deadline.</p>
+                <a href="https://deadline-desk-agent.pages.dev/" target="_blank" rel="noopener noreferrer" class="small">deadline-desk-agent.pages.dev ↗</a>
+              </div>
+              <div class="peer-item">
+                <strong>Agent Customs</strong>
+                <span class="peer-badge">Connected Peer</span>
+                <p class="small muted">Inspects Open Agentic Web networks for conformance and instruction safety.</p>
+                <a href="https://montbaga.github.io/agent-customs/" target="_blank" rel="noopener noreferrer" class="small">montbaga.github.io/agent-customs ↗</a>
+              </div>
+            </div>
+            <p class="small muted">Artifacts:
+              <a href="./agent-manifest.json">agent-manifest.json</a> ·
+              <a href="./clause_compass.network.json">clause_compass.network.json</a> ·
+              <a href="./clause_compass.hocon">clause_compass.hocon</a> ·
+              <a href="./links.json">links.json</a> ·
+              <a href="./bridge/action-bridge.html">action-bridge.html</a>
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- RIGHT COLUMN: OPEN AGENT WEB ASSISTANT -->
+      <aside id="assistant" class="assistant-col" aria-labelledby="assistant-heading">
+        <div class="assistant-card">
+          <div class="assistant-head">
+            <h2 id="assistant-heading">ClauseCompass Assistant</h2>
+            <p class="small muted">Runs in your browser with your own API key (BYOK). Irreversible actions (export, clear vault) require your explicit confirmation. Partner calls always show a consent card first.</p>
+          </div>
+          <p id="assistant-status" class="assistant-status" role="status">Connecting the assistant… If this stays, the page workspace still works without an AI key.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings" open>
+                <summary>⚙ AI model settings (BYOK)</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>ClauseCompass · Open source (MIT) · Built for the Open Agentic Web Challenge (MVP Profile 0.3) · Zero server-side tracking or LLM proxying.</p>
+    </footer>
+  </body>
+</html>

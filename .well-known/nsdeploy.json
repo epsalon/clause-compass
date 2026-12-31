@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clause_compass",
+      "front_man": "clause_compass_guide",
+      "aliases": [
+        "clause_compass",
+        "clause_compass_guide"
+      ],
+      "url": "clause_compass"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

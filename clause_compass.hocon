@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "description": "Audit Terms of Use, EULAs, and contest rules for AI/automation restrictions, data rights, arbitration, and risk clauses. Compare 20 major developer/AI platforms, manage a local audit vault, and consult Deadline Desk or Agent Customs after visitor consent."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "cruse": {
+    "version": 1
+  },
+  "link_labels": {
+    "https://deadline-desk-agent.pages.dev/deadline_desk": "Deadline Desk",
+    "https://montbaga.github.io/agent-customs/agent_customs": "Agent Customs"
+  },
+  "tools": [
+    {
+      "name": "clause_compass_guide",
+      "function": {
+        "description": "Front agent for ClauseCompass.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "The visitor's request in plain language." }
+          },
+          "required": ["request"]
+        }
+      },
+      "allow": {
+        "sly_data": { "to_downstream": false, "to_upstream": false, "from_downstream": false }
+      },
+      "instructions": "See resolved JSON artifact clause_compass.network.json for full instructions.",
+      "tools": [
+        "policy_auditor",
+        "compliance_clerk",
+        "https://deadline-desk-agent.pages.dev/deadline_desk",
+        "https://montbaga.github.io/agent-customs/agent_customs"
+      ]
+    },
+    {
+      "name": "policy_auditor",
+      "function": {
+        "description": "Policy lookup, platform comparison, and deterministic clause analyzer.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string" } },
+          "required": ["request"]
+        }
+      },
+      "allow": {
+        "sly_data": { "to_downstream": false, "to_upstream": false, "from_downstream": false }
+      },
+      "instructions": "Use website_list_indexed_services, website_lookup_service_policy, website_analyze_terms_text, and website_compare_services.",
+      "tools": [
+        "website_list_indexed_services",
+        "website_lookup_service_policy",
+        "website_analyze_terms_text",
+        "website_compare_services"
+      ]
+    },
+    {
+      "name": "compliance_clerk",
+      "function": {
+        "description": "Local audit vault and compliance checklist manager.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string" } },
+          "required": ["request"]
+        }
+      },
+      "allow": {
+        "sly_data": { "to_downstream": false, "to_upstream": false, "from_downstream": false }
+      },
+      "instructions": "Use website_get_audit_vault, website_save_audit_entry, website_toggle_checklist_item, website_export_compliance_report, and website_clear_audit_vault.",
+      "tools": [
+        "website_get_audit_vault",
+        "website_save_audit_entry",
+        "website_toggle_checklist_item",
+        "website_export_compliance_report",
+        "website_clear_audit_vault"
+      ]
+    },
+    { "name": "website_list_indexed_services", "toolbox": "website_list_indexed_services" },
+    { "name": "website_lookup_service_policy", "toolbox": "website_lookup_service_policy" },
+    { "name": "website_analyze_terms_text", "toolbox": "website_analyze_terms_text" },
+    { "name": "website_compare_services", "toolbox": "website_compare_services" },
+    { "name": "website_get_audit_vault", "toolbox": "website_get_audit_vault" },
+    { "name": "website_save_audit_entry", "toolbox": "website_save_audit_entry" },
+    { "name": "website_toggle_checklist_item", "toolbox": "website_toggle_checklist_item" },
+    { "name": "website_export_compliance_report", "toolbox": "website_export_compliance_report" },
+    { "name": "website_clear_audit_vault", "toolbox": "website_clear_audit_vault" }
+  ]
+}
